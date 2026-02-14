@@ -1,0 +1,58 @@
+
+<div class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4" (click)="onCancel()">
+  <form [formGroup]="itemForm" (ngSubmit)="onSave()" (click)="$event.stopPropagation()" class="bg-gray-800 rounded-xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-8 space-y-6">
+    <h2 class="text-2xl font-bold text-amber-400">{{ isEditing ? 'Edit' : 'Register New' }} Item</h2>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Denomination -->
+      <div>
+        <label for="denomination" class="block text-sm font-medium text-gray-300 mb-1">Denomination</label>
+        <input id="denomination" type="text" formControlName="denomination" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white focus:ring-amber-500 focus:border-amber-500">
+      </div>
+      <!-- Country -->
+      <div>
+        <label for="country" class="block text-sm font-medium text-gray-300 mb-1">Country</label>
+        <input id="country" type="text" formControlName="country" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white focus:ring-amber-500 focus:border-amber-500">
+      </div>
+      <!-- Year -->
+      <div>
+        <label for="year" class="block text-sm font-medium text-gray-300 mb-1">Year</label>
+        <input id="year" type="number" formControlName="year" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white focus:ring-amber-500 focus:border-amber-500">
+      </div>
+       <!-- Type -->
+      <div>
+        <label for="type" class="block text-sm font-medium text-gray-300 mb-1">Type</label>
+        <select id="type" formControlName="type" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white focus:ring-amber-500 focus:border-amber-500">
+          <option value="coin">Coin</option>
+          <option value="bill">Bill</option>
+        </select>
+      </div>
+    </div>
+    
+    <!-- Description -->
+    <div>
+      <label for="description" class="block text-sm font-medium text-gray-300 mb-1">Description</label>
+      <textarea id="description" formControlName="description" rows="4" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white focus:ring-amber-500 focus:border-amber-500"></textarea>
+    </div>
+
+    <!-- Image URL -->
+    <div>
+      <label for="imageUrl" class="block text-sm font-medium text-gray-300 mb-1">Image URL</label>
+      <input id="imageUrl" type="text" formControlName="imageUrl" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white focus:ring-amber-500 focus:border-amber-500">
+    </div>
+    
+    <!-- Is for Exchange -->
+    <div class="flex items-center">
+      <input id="isForExchange" type="checkbox" formControlName="isForExchange" class="h-4 w-4 rounded border-gray-600 bg-gray-700 text-amber-600 focus:ring-amber-500">
+      <label for="isForExchange" class="ml-2 block text-sm text-gray-300">Mark this item as available for exchange</label>
+    </div>
+
+    <!-- Buttons -->
+    <div class="flex justify-end gap-4 pt-4">
+      <button type="button" (click)="onCancel()" class="bg-gray-600 hover:bg-gray-700 text-white font-bold py-2 px-6 rounded-lg transition-colors">Cancel</button>
+      <button type="submit" [disabled]="itemForm.invalid" class="bg-amber-500 hover:bg-amber-600 disabled:bg-amber-800 disabled:cursor-not-allowed text-white font-bold py-2 px-6 rounded-lg transition-colors">
+        {{ isEditing ? 'Save Changes' : 'Add Item' }}
+      </button>
+    </div>
+  </form>
+</div>

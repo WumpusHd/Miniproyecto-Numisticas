@@ -1,0 +1,89 @@
+
+<div class="min-h-screen">
+  <header class="bg-gray-800/80 backdrop-blur-sm shadow-lg sticky top-0 z-40">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <div class="flex items-center">
+          <svg class="h-8 w-8 text-amber-400 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 10v-1m0 0c-1.11 0-2.08-.402-2.599-1M12 18c-3.866 0-7-1.79-7-4s3.134-4 7-4 7 1.79 7 4-3.134 4-7 4z"/>
+          </svg>
+          <h1 class="text-2xl font-bold text-white">Numismatics Exchange</h1>
+        </div>
+        <div class="flex items-center gap-4">
+          @if(isAdmin()) {
+            <button (click)="showAddItemForm()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-2 px-4 rounded-lg transition-colors flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clip-rule="evenodd" />
+              </svg>
+              <span>Add New Item</span>
+            </button>
+            <button (click)="logout()" class="bg-gray-600 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded-lg transition-colors flex items-center gap-2">
+               <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 3a1 1 0 00-1 1v12a1 1 0 102 0V5h10a1 1 0 100-2H3zm12.293 8.293a1 1 0 001.414 1.414l3-3a1 1 0 000-1.414l-3-3a1 1 0 10-1.414 1.414L16.586 9H7a1 1 0 100 2h9.586l-1.293 1.293z" clip-rule="evenodd" /></svg>
+              <span>Logout</span>
+            </button>
+          } @else {
+             <button (click)="showLogin()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-2 px-4 rounded-lg transition-colors flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" /></svg>
+              <span>Admin Login</span>
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container mx-auto p-4 sm:p-6 lg:p-8 space-y-12">
+    <div>
+      <h2 class="text-3xl font-bold text-amber-400 mb-6">Available for Exchange</h2>
+      <app-collection-list [items]="exchangeableItems()" (itemSelected)="onItemSelected($event)"></app-collection-list>
+    </div>
+
+    <hr class="border-gray-700">
+    
+    <div>
+      <h2 class="text-3xl font-bold text-gray-200 mb-6">Full Collection</h2>
+      <!-- HU-04: View administrator's collection -->
+      <app-collection-list [items]="collection()" (itemSelected)="onItemSelected($event)"></app-collection-list>
+    </div>
+  </main>
+</div>
+
+<!-- Modals -->
+
+<!-- HU-05: View item details -->
+@if (selectedItem()) {
+  <app-item-detail 
+    [item]="selectedItem()" 
+    [isAdmin]="isAdmin()"
+    (close)="closeDetailView()"
+    (edit)="showEditItemForm($event)"
+    (delete)="deleteItem($event)"
+    (requestExchange)="showExchangeForm($event)">
+  </app-item-detail>
+}
+
+<!-- HU-01 & HU-02: Register/Edit item -->
+@if (isItemFormVisible() && isAdmin()) {
+  <app-item-form 
+    [itemToEdit]="itemToEdit()"
+    (save)="saveItem($event)" 
+    (cancel)="cancelItemForm()">
+  </app-item-form>
+}
+
+<!-- HU-07: Request exchange -->
+@if (itemForExchange()) {
+  <app-exchange-form 
+    [targetItem]="itemForExchange()" 
+    (submitRequest)="submitExchangeRequest($event)" 
+    (cancel)="cancelExchangeForm()">
+  </app-exchange-form>
+}
+
+<!-- Login Form -->
+@if (isLoginVisible()) {
+  <app-login-form 
+    (loginSuccess)="hideLogin()" 
+    (cancel)="hideLogin()">
+  </app-login-form>
+}

@@ -1,0 +1,25 @@
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+  @for (item of items(); track item.id) {
+    <div 
+      (click)="onItemSelected(item)"
+      class="bg-gray-800 rounded-lg overflow-hidden shadow-lg hover:shadow-amber-500/20 transition-all duration-300 transform hover:-translate-y-1 cursor-pointer group border border-gray-700">
+      
+      <div class="relative">
+        <img [src]="item.imageUrl" [alt]="item.denomination" class="w-full h-56 object-cover">
+        @if (item.isForExchange) {
+          <div class="absolute top-2 right-2 bg-amber-500 text-white text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1.5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" transform="rotate(45 10 10)"/>
+            </svg>
+            FOR TRADE
+          </div>
+        }
+      </div>
+      
+      <div class="p-4">
+        <h3 class="text-lg font-bold text-amber-400 group-hover:text-amber-300 transition-colors">{{ item.denomination }}</h3>
+        <p class="text-sm text-gray-400">{{ item.country }}, {{ item.year }}</p>
+      </div>
+    </div>
+  }
+</div>

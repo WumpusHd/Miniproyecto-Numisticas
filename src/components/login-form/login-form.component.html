@@ -1,0 +1,31 @@
+<div class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4" (click)="onCancel()">
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" (click)="$event.stopPropagation()" class="bg-gray-800 rounded-xl shadow-2xl w-full max-w-md p-8 space-y-6">
+    <h2 class="text-2xl font-bold text-center text-amber-400">Admin Login</h2>
+    
+    <!-- Username -->
+    <div>
+      <label for="username" class="block text-sm font-medium text-gray-300 mb-1">Username</label>
+      <input id="username" type="text" formControlName="username" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white focus:ring-amber-500 focus:border-amber-500">
+    </div>
+
+    <!-- Password -->
+    <div>
+      <label for="password" class="block text-sm font-medium text-gray-300 mb-1">Password</label>
+      <input id="password" type="password" formControlName="password" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white focus:ring-amber-500 focus:border-amber-500">
+    </div>
+    
+    @if(hasError()) {
+      <div class="text-red-400 text-sm text-center bg-red-900/50 border border-red-500 rounded-md p-2">
+        Invalid credentials. Please try again.
+      </div>
+    }
+    
+    <!-- Buttons -->
+    <div class="flex flex-col gap-4 pt-4">
+       <button type="submit" [disabled]="loginForm.invalid" class="bg-amber-500 hover:bg-amber-600 disabled:bg-amber-800 disabled:cursor-not-allowed text-white font-bold py-3 px-6 rounded-lg transition-colors w-full">
+        Login
+      </button>
+      <button type="button" (click)="onCancel()" class="bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-6 rounded-lg transition-colors w-full">Cancel</button>
+    </div>
+  </form>
+</div>

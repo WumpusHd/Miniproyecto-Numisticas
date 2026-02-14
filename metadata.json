@@ -1,0 +1,5 @@
+{
+  "name": "Numismatics Exchange",
+  "description": "A web application for viewing and proposing trades for a collection of coins and bills. This app covers the features planned for Sprint 1.",
+  "requestFramePermissions": []
+}
