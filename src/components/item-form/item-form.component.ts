@@ -1,5 +1,5 @@
 
-import { Component, ChangeDetectionStrategy, input, output, effect } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input, output, effect, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { CollectionItem } from '../../models/collection-item.model';
@@ -28,6 +28,7 @@ export class ItemFormComponent {
   });
 
   isEditing = false;
+  imagePreview = signal<string | null>(null);
   
   constructor(private fb: FormBuilder) {
       effect(() => {
@@ -35,6 +36,11 @@ export class ItemFormComponent {
         if (item) {
           this.isEditing = true;
           this.itemForm.patchValue(item);
+          if (item.imageUrl) {
+            this.imagePreview.set(item.imageUrl);
+          } else {
+            this.imagePreview.set(null);
+          }
         } else {
           this.isEditing = false;
           this.itemForm.reset({
@@ -46,8 +52,23 @@ export class ItemFormComponent {
             imageUrl: '',
             isForExchange: false
           });
+          this.imagePreview.set(null);
         }
       });
+  }
+
+  onFileChange(event: Event) {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files[0]) {
+      const file = input.files[0];
+      const reader = new FileReader();
+      reader.onload = () => {
+        const result = reader.result as string;
+        this.itemForm.patchValue({ imageUrl: result });
+        this.imagePreview.set(result);
+      };
+      reader.readAsDataURL(file);
+    }
   }
 
   onSave() {

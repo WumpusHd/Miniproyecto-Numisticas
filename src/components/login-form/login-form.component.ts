@@ -16,7 +16,8 @@ export class LoginFormComponent {
   loginSuccess = output<void>();
   cancel = output<void>();
 
-  private fb = inject(FormBuilder);
+  // FIX: Explicitly type `fb` as FormBuilder. The type inference was failing and incorrectly assigning `unknown`.
+  private fb: FormBuilder = inject(FormBuilder);
   private authService = inject(AuthService);
 
   hasError = signal(false);

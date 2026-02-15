@@ -32,19 +32,35 @@
     </div>
   </header>
 
-  <main class="container mx-auto p-4 sm:p-6 lg:p-8 space-y-12">
-    <div>
-      <h2 class="text-3xl font-bold text-amber-400 mb-6">Available for Exchange</h2>
-      <app-collection-list [items]="exchangeableItems()" (itemSelected)="onItemSelected($event)"></app-collection-list>
+  <main class="container mx-auto p-4 sm:p-6 lg:p-8">
+    <!-- Tab Navigation -->
+    <div class="mb-8 border-b border-gray-700">
+      <nav class="-mb-px flex space-x-8" aria-label="Tabs">
+        <button (click)="setView('exchange')" [class]="activeView() === 'exchange' ? 'border-amber-500 text-amber-400' : 'border-transparent text-gray-400 hover:text-gray-200 hover:border-gray-500'" class="whitespace-nowrap py-4 px-1 border-b-2 font-medium text-lg transition-colors">
+          For Exchange
+        </button>
+        <button (click)="setView('collection')" [class]="activeView() === 'collection' ? 'border-amber-500 text-amber-400' : 'border-transparent text-gray-400 hover:text-gray-200 hover:border-gray-500'" class="whitespace-nowrap py-4 px-1 border-b-2 font-medium text-lg transition-colors">
+          Full Collection
+        </button>
+      </nav>
     </div>
 
-    <hr class="border-gray-700">
-    
-    <div>
-      <h2 class="text-3xl font-bold text-gray-200 mb-6">Full Collection</h2>
-      <!-- HU-04: View administrator's collection -->
-      <app-collection-list [items]="collection()" (itemSelected)="onItemSelected($event)"></app-collection-list>
-    </div>
+    <!-- Dynamic Content View -->
+    @switch (activeView()) {
+      @case ('exchange') {
+        <div>
+          <h2 class="text-3xl font-bold text-amber-400 mb-6">Available for Exchange</h2>
+          <app-collection-list [items]="exchangeableItems()" (itemSelected)="onItemSelected($event)"></app-collection-list>
+        </div>
+      }
+      @case ('collection') {
+        <div>
+          <h2 class="text-3xl font-bold text-gray-200 mb-6">Full Collection</h2>
+          <!-- HU-04: View administrator's collection -->
+          <app-collection-list [items]="collection()" (itemSelected)="onItemSelected($event)"></app-collection-list>
+        </div>
+      }
+    }
   </main>
 </div>
 

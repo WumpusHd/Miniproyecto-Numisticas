@@ -44,6 +44,13 @@ export class AppComponent {
   isItemFormVisible = signal(false);
   isLoginVisible = signal(false);
 
+  // View state
+  activeView = signal<'exchange' | 'collection'>('exchange');
+
+  setView(view: 'exchange' | 'collection') {
+    this.activeView.set(view);
+  }
+
   // HU-05: View item details
   onItemSelected(item: CollectionItem) {
     this.selectedItem.set(item);
